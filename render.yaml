@@ -1,0 +1,8 @@
+services:
+  - type: cron
+    name: douyin-crawler
+    env: python
+    plan: free
+    schedule: "*/10 * * * *"  # chạy mỗi 10 phút
+    buildCommand: pip install -r requirements.txt && playwright install chromium
+    startCommand: python crawl_douyin.py
